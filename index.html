@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Link Shortener</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 40px; }
+    input { width: 80%; padding: 10px; margin: 10px; }
+    button { padding: 10px 20px; cursor: pointer; }
+    #result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h2>🔗 اختصار الروابط</h2>
+
+<input type="text" id="url" placeholder="حط الرابط هنا">
+<br>
+<button onclick="shorten()">اختصر الرابط</button>
+
+<p id="result"></p>
+
+<script>
+function shorten() {
+    let url = document.getElementById("url").value;
+
+    if (!url) {
+        alert("حط رابط أول");
+        return;
+    }
+
+    fetch("https://tinyurl.com/api-create.php?url=" + encodeURIComponent(url))
+    .then(res => res.text())
+    .then(shortUrl => {
+        document.getElementById("result").innerHTML =
+            "✅ الرابط المختصر: <br><a href='" + shortUrl + "' target='_blank'>" + shortUrl + "</a>";
+    })
+    .catch(err => {
+        document.getElementById("result").innerText = "❌ حصل خطأ";
+    });
+}
+</script>
+
+</body>
+</html>
